@@ -3,6 +3,8 @@
 A small CLI tool that grabs video links from a page or folder listing, then downloads them one by one. Runs on Windows (full features) and Android via Termux (no Sniff mode).
 
 It is built on [yt-dlp](https://github.com/yt-dlp/yt-dlp) and tries it first. If that fails, it falls back automatically: direct page check, browser sniffing to capture the real stream URL, then a built-in native downloader. Output is MP4 or MP3.
+<img width="3408" height="2240" alt="yt-dlp-but-simple" src="https://github.com/user-attachments/assets/72ec156d-c74c-4841-8278-2adfdb49c862" />
+
 
 ## Features
 
