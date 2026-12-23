@@ -1,0 +1,19 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Runtime data, grabbed links, and downloaded videos
+links/
+downloads/
+downloaded.txt
+failed.txt
+cookies.txt
+cookies.txt.bak
+*.part
+*.ytdl
+*.tmp
+
+# Third-party binary (install yt-dlp locally or via PATH)
+yt-dlp.exe
+

@@ -1,0 +1,28 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Salin file ini ke ~/bin/termux-url-opener, atau lebih aman jalankan
+# bash termux/setup_termux.sh (opener hasil setup sudah menunjuk folder repo).
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+# Cari Download.py: env REPO_DIR, folder di atas script ini (kalau masih di
+# folder termux/ repo), lalu lokasi umum clone repo di Termux.
+ENV_REPO_DIR="${REPO_DIR:-}"
+REPO_DIR=""
+for cand in "$ENV_REPO_DIR" "$SCRIPT_DIR/.." \
+            "$HOME/yt-dlp-downloaderNgrabber-cli" "$HOME/yt-dlp" "$HOME"; do
+  if [ -n "$cand" ] && [ -f "$cand/Download.py" ]; then
+    REPO_DIR="$(cd "$cand" && pwd)"
+    break
+  fi
+done
+
+if [ -z "$REPO_DIR" ]; then
+  echo "[ERROR] Download.py tidak ditemukan."
+  echo "Jalankan setup dari folder repo: bash termux/setup_termux.sh"
+  exit 1
+fi
+
+OUT_DIR="$HOME/storage/downloads/yt-dlp-downloader"
+if [ ! -d "$HOME/storage/downloads" ]; then
+  OUT_DIR="$HOME/Download/yt-dlp-downloader"
+fi
+exec python "$REPO_DIR/Download.py" --direct --preset mp4_best --url "$1" --out "$OUT_DIR"
