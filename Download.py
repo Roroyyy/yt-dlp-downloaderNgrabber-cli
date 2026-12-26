@@ -114,7 +114,13 @@ def _grab_playlist(url: str) -> LinkSource | None:
     print("Mengambil daftar playlist lewat yt-dlp...")
     items, error = fetch_playlist_items(url)
     if error:
-        print(style(f"Gagal mengambil playlist: {error}", "31"))
+        if "Hostname mismatch" in error or "CERTIFICATE_VERIFY_FAILED" in error:
+            print(style("Gagal: sertifikat situs tidak cocok. Biasanya ini tanda "
+                        "situs diblokir provider, atau VPN/antivirus memeriksa "
+                        "koneksi. Coba buka link-nya di browser; kalau muncul "
+                        "halaman blokir, pakai VPN atau ganti DNS.", "31"))
+        else:
+            print(style(f"Gagal mengambil playlist: {error}", "31"))
         return None
     if keyword:
         items = [(u, t) for u, t in items if keyword in t.lower()]
